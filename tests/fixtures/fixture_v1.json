@@ -1,0 +1,71 @@
+[
+  {
+    "created_at": "Fri Mar 01 10:00:00 +0000 2024",
+    "id": 1001,
+    "id_str": "1001",
+    "full_text": "Foto",
+    "user": {
+      "screen_name": "testuser",
+      "name": "Test",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/777/abc.jpg"
+    },
+    "extended_entities": {
+      "media": [
+        {
+          "id": 2001,
+          "id_str": "2001",
+          "type": "photo",
+          "media_url_https": "https://pbs.twimg.com/media/AAA.jpg",
+          "sizes": { "large": { "w": 1200, "h": 800 }, "small": { "w": 320, "h": 213 } }
+        }
+      ]
+    }
+  },
+  {
+    "created_at": "Sat Mar 02 11:00:00 +0000 2024",
+    "id": 1002,
+    "id_str": "1002",
+    "full_text": "Video",
+    "user": { "screen_name": "testuser" },
+    "extended_entities": {
+      "media": [
+        {
+          "id_str": "2002",
+          "type": "video",
+          "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/2002/pu/img/BBB.jpg",
+          "video_info": {
+            "duration_millis": 15000,
+            "variants": [
+              { "bitrate": 2176000, "content_type": "video/mp4", "url": "https://video.twimg.com/ext_tw_video/2002/pu/vid/1280x720/ccc.mp4" },
+              { "bitrate": 832000, "content_type": "video/mp4", "url": "https://video.twimg.com/ext_tw_video/2002/pu/vid/640x360/ddd.mp4" },
+              { "content_type": "application/x-mpegURL", "url": "https://video.twimg.com/ext_tw_video/2002/pu/pl/fff.m3u8" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "created_at": "Sun Mar 03 12:00:00 +0000 2024",
+    "id": 1003,
+    "id_str": "1003",
+    "full_text": "RT",
+    "user": { "screen_name": "testuser" },
+    "retweeted_status": {
+      "id_str": "9001",
+      "full_text": "Original",
+      "created_at": "Thu Feb 01 09:00:00 +0000 2024",
+      "user": { "screen_name": "otheruser" },
+      "extended_entities": {
+        "media": [
+          {
+            "id_str": "2004",
+            "type": "photo",
+            "media_url_https": "https://pbs.twimg.com/media/DDD.png",
+            "sizes": { "large": { "w": 600, "h": 400 } }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,15 @@
+# Build-Ausgaben
+app/build/
+
+# Lokale Toolchain (JDK, aapt2, android.jar, ...) – wird von tools/setup-toolchain.sh geladen
+tools/toolchain/
+
+# IDE / lokale Dateien
+.idea/
+*.iml
+.gradle/
+local.properties
+*.keystore.local
+
+# Signierschluessel (private Keystores) nicht committen
+*.jks

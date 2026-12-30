@@ -1,0 +1,9 @@
+{
+  "data": {
+    "id": "777",
+    "name": "Test Benutzer",
+    "username": "testuser",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/777/abc_normal.jpg",
+    "public_metrics": { "followers_count": 1234, "following_count": 56, "tweet_count": 789 }
+  }
+}
