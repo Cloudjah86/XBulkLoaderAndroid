@@ -13,3 +13,6 @@ local.properties
 
 # Signierschluessel (private Keystores) nicht committen
 *.jks
+
+# Kopien fertiger APKs (Build-Artefakte, nicht versionieren)
+releases/
