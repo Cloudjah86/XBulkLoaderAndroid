@@ -91,6 +91,30 @@ public final class V1Parser {
         return result;
     }
 
+    /**
+     * Kleinste Status-ID einer Timeline-Antwort (Basis fuer max_id-Paging: max_id = minId - 1).
+     * Liefert null bei leerer Liste.
+     */
+    public static String lowestId(String json) throws JSONException {
+        JSONArray statuses = new JSONArray(json);
+        java.math.BigInteger min = null;
+        for (int i = 0; i < statuses.length(); i++) {
+            JSONObject status = statuses.optJSONObject(i);
+            if (status == null) {
+                continue;
+            }
+            String id = status.optString("id_str", "");
+            if (id.isEmpty()) {
+                continue;
+            }
+            java.math.BigInteger v = new java.math.BigInteger(id);
+            if (min == null || v.compareTo(min) < 0) {
+                min = v;
+            }
+        }
+        return min == null ? null : min.toString();
+    }
+
     /** Erste Fehlermeldung aus einer v1.1-Fehlerantwort. */
     public static String errorMessage(String json) {
         try {

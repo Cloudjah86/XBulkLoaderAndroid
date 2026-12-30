@@ -25,8 +25,8 @@ cd "$ROOT"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-# Nur Android-freie Pakete (MainActivity und UI bleiben aussen vor)
-find "$SRC/model" "$SRC/api" -name '*.java' > "$OUT/sources.txt"
+# Nur Android-freie Pakete (MainActivity, UI und Storage bleiben aussen vor)
+find "$SRC/model" "$SRC/api" "$SRC/net" "$SRC/download" -name '*.java' > "$OUT/sources.txt"
 find tests/lib/jsonjava -name '*.java' >> "$OUT/sources.txt"
 find tests/java -name '*.java' >> "$OUT/sources.txt"
 

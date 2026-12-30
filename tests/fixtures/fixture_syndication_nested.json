@@ -1,0 +1,21 @@
+{
+  "props": {
+    "pageProps": {
+      "timeline": {
+        "entries": [
+          { "type": "tweet", "content": { "tweet": {
+              "id_str": "7001", "created_at": "2024-06-01T08:00:00.000Z", "full_text": "verschachtelt",
+              "user": { "screen_name": "testuser", "name": "Test" },
+              "extended_entities": { "media": [ { "id_str": "8001", "type": "photo",
+                  "media_url_https": "https://pbs.twimg.com/media/NEST1.jpg" } ] } } } },
+          { "type": "tweet", "content": { "tweet": {
+              "id_str": "7002", "created_at": "2024-06-02T08:00:00.000Z", "full_text": "Retweet",
+              "user": { "screen_name": "testuser" },
+              "retweeted_status": { "id_str": "7000", "full_text": "Original", "user": { "screen_name": "anderer" },
+                  "extended_entities": { "media": [ { "id_str": "8002", "type": "photo",
+                      "media_url_https": "https://pbs.twimg.com/media/NEST2.png" } ] } } } } }
+        ]
+      }
+    }
+  }
+}

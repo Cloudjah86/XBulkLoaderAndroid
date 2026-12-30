@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">X Bulk Loader</string>
-    <string name="hello">Pipeline-Test</string>
+
+    <string name="label_user">X-Benutzername (ohne @)</string>
+    <string name="label_mode">Zugriffsart</string>
+    <string name="label_quality">Qualität</string>
+    <string name="hint_user">z. B. NASA</string>
+    <string name="hint_bearer">Bearer-Token (API v2)</string>
+    <string name="hint_consumer_key">API Key (Consumer Key)</string>
+    <string name="hint_consumer_secret">API Secret (Consumer Secret)</string>
+    <string name="hint_access_token">Access Token</string>
+    <string name="hint_access_token_secret">Access Token Secret</string>
+
+    <string name="bearer_cost_note">Kostenpflichtig (pay-per-use, Stand Dez. 2026): ca. 0,005 $ pro gelesenem Post, ca. 0,01 $ pro Profil. Ein Free-Tier gibt es für neue Entwickler nicht mehr.</string>
+    <string name="experimental_warning">EXPERIMENTELL: Nutzt eine undokumentierte Schnittstelle von X ohne API-Schlüssel. Kann jederzeit ausfallen, liefert nur die neuesten Tweets und ist rechtlich nicht abgesichert.</string>
+
+    <string name="quality_original">Original (größte verfügbare Größe)</string>
+    <string name="quality_ultra">Ultra (bis 4096 px)</string>
+    <string name="quality_large">Groß (1280 px)</string>
+    <string name="quality_medium">Mittel (640 px)</string>
+    <string name="quality_small">Klein (320 px)</string>
+
+    <string name="button_start">Herunterladen</string>
+    <string name="button_cancel">Abbrechen</string>
+
+    <string name="status_idle">Bereit. Benutzername eingeben und starten.</string>
+    <string name="status_lookup">Suche Account …</string>
+    <string name="status_download">Lade %1$d von %2$d: %3$s</string>
+    <string name="msg_missing_user">Bitte einen gültigen Benutzernamen eingeben.</string>
+    <string name="msg_storage_permission">Speicherberechtigung erteilt – bitte erneut starten.</string>
+    <string name="msg_done">Fertig: %1$s. Ordner: Download/XBulkLoader/%2$s</string>
+    <string name="status_cancelling">Abbruch angefordert …</string>
+    <string name="msg_storage_denied">Speicherberechtigung wurde verweigert. Ohne sie ist Android 8/9 kein Speichern möglich.</string>
+    <string name="msg_cancelled">Abgebrochen. Bisher: %1$s</string>
+    <string name="msg_error">Fehler: %1$s</string>
+
+    <string name="storage_note">Dateien landen in Download/XBulkLoader/&lt;Benutzername&gt;. Zugangsdaten werden unverschlüsselt in den App-Einstellungen des Geräts gespeichert.</string>
 </resources>

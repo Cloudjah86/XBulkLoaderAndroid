@@ -219,56 +219,35 @@ public final class SynParser {
         return new int[]{0, 0};
     }
 
-    /** Rekursiv das groesste Array von tweet-aehnlichen Objekten finden. */
-    private static JSONArray findTweetArray(Object node) {
-        if (node instanceof JSONObject) {
-            JSONObject obj = (JSONObject) node;
-            // bevorzugte Namen
-            for (String key : new String[]{"tweets", "timeline", "data", "statuses", "items"}) {
-                JSONArray arr = obj.optJSONArray(key);
-                if (arr != null && looksLikeTweetArray(arr)) {
-                    return arr;
-                }
-            }
-            JSONArray best = null;
-            java.util.Iterator<?> it = obj.keys();
-            while (it.hasNext()) {
-                Object value = obj.opt((String) it.next());
-                JSONArray candidate = findTweetArray(value);
-                if (candidate != null && (best == null || candidate.length() > best.length())) {
-                    best = candidate;
-                }
-            }
-            return best;
-        }
-        if (node instanceof JSONArray) {
-            JSONArray arr = (JSONArray) node;
-            if (looksLikeTweetArray(arr)) {
-                return arr;
-            }
-            JSONArray best = null;
-            for (int i = 0; i < arr.length(); i++) {
-                JSONArray candidate = findTweetArray(arr.opt(i));
-                if (candidate != null && (best == null || candidate.length() > best.length())) {
-                    best = candidate;
-                }
-            }
-            return best;
-        }
-        return null;
+    /**
+     * Sammelt alle tweet-aehnlichen Objekte rekursiv in ein JSONArray.
+     * Die Suche steigt NICHT in gefundene Tweets ab (retweeted_status wird
+     * spaeter gezielt aufgeloest); so funktionieren sowohl flache Listen als auch
+     * verschachtelte Wrapper wie entries[].content.tweet.
+     */
+    private static JSONArray findTweetArray(Object root) {
+        JSONArray out = new JSONArray();
+        collectTweets(root, out);
+        return out;
     }
 
-    private static boolean looksLikeTweetArray(JSONArray arr) {
-        if (arr.length() == 0) {
-            return false;
-        }
-        int score = 0;
-        for (int i = 0; i < Math.min(arr.length(), 5); i++) {
-            if (looksLikeTweet(arr.optJSONObject(i))) {
-                score++;
+    private static void collectTweets(Object node, JSONArray out) {
+        if (node instanceof JSONObject) {
+            JSONObject obj = (JSONObject) node;
+            if (looksLikeTweet(obj)) {
+                out.put(obj);
+                return;
+            }
+            java.util.Iterator<?> it = obj.keys();
+            while (it.hasNext()) {
+                collectTweets(obj.opt((String) it.next()), out);
+            }
+        } else if (node instanceof JSONArray) {
+            JSONArray arr = (JSONArray) node;
+            for (int i = 0; i < arr.length(); i++) {
+                collectTweets(arr.opt(i), out);
             }
         }
-        return score > 0;
     }
 
     private static boolean looksLikeTweet(Object o) {

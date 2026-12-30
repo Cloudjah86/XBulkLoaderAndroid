@@ -11,12 +11,13 @@ import java.util.List;
 public final class TestRunner {
 
     public static void main(String[] args) {
-        Method[] methods = ParserTests.class.getDeclaredMethods();
         List<Method> tests = new ArrayList<Method>();
-        for (Method m : methods) {
-            if (Modifier.isPublic(m.getModifiers()) && Modifier.isStatic(m.getModifiers())
-                    && m.getParameterTypes().length == 0 && m.getReturnType() == void.class) {
-                tests.add(m);
+        for (Class<?> c : new Class<?>[]{ParserTests.class, AccessTests.class, DownloadTests.class}) {
+            for (Method m : c.getDeclaredMethods()) {
+                if (Modifier.isPublic(m.getModifiers()) && Modifier.isStatic(m.getModifiers())
+                        && m.getParameterTypes().length == 0 && m.getReturnType() == void.class) {
+                    tests.add(m);
+                }
             }
         }
         java.util.Collections.sort(tests, new java.util.Comparator<Method>() {

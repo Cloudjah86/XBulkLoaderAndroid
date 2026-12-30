@@ -28,7 +28,7 @@ public final class OAuth1a {
      * Erzeugt den "Authorization: OAuth ..."-Header.
      *
      * @param method      GET/POST
-     * @param url         vollstaendige URL (Query-Teil wird mit in die Signatur einbezogen)
+     * @param url         URL; ein Query-Teil wird mit in die Signatur einbezogen
      * @param oauthParams oauth_consumer_key, oauth_token, oauth_callback, oauth_verifier, ...
      * @param queryParams zusaetzliche Query-Parameter (werden mit signiert, aber nicht in den Header)
      */
@@ -50,10 +50,20 @@ public final class OAuth1a {
             }
         }
 
+        // Query-Parameter aus der URL selbst mitsignieren (dekodiert, wird unten neu kodiert)
         String baseUrl = url;
         int q = url.indexOf('?');
         if (q >= 0) {
             baseUrl = url.substring(0, q);
+            for (String part : url.substring(q + 1).split("&")) {
+                if (part.isEmpty()) {
+                    continue;
+                }
+                int eq = part.indexOf('=');
+                String k = eq >= 0 ? part.substring(0, eq) : part;
+                String v = eq >= 0 ? part.substring(eq + 1) : "";
+                pairs.add(new String[]{urlDecode(k), urlDecode(v)});
+            }
         }
 
         // OAuth 1.0a verlangt Sortierung nach dem *encodierten* Schluessel,
@@ -99,6 +109,14 @@ public final class OAuth1a {
         }
         header.append(enc("oauth_signature")).append("=\"").append(enc(signature)).append('"');
         return header.toString();
+    }
+
+    private static String urlDecode(String value) {
+        try {
+            return java.net.URLDecoder.decode(value, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            return value;
+        }
     }
 
     public static String nonce() {
